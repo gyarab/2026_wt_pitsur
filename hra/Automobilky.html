@@ -1,10 +1,68 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="cs">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LogoQuiz</title>
+    <title>LogoQuiz - Automobilky</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
+    <style>
+        body { background: #fff; }
+        .karta {
+            border: 2px solid #999;
+            border-radius: 16px;
+            padding: 2rem;
+            max-width: 450px;
+            margin: 3rem auto;
+            text-align: center;
+            background: #fff;
+        }
+        .logo img {
+            max-width: 280px;
+            height: auto;
+            display: block;
+            margin: 0 auto 1.5rem;
+        }
+        .text-radek {
+            font-size: 1.6rem;
+            font-weight: bold;
+            margin-bottom: 2rem;
+            color: #222;
+        }
+        #zadane {
+            font-size: 1.4rem;
+            letter-spacing: 3px;
+            margin-bottom: 1.5rem;
+            min-height: 1.8rem;
+        }
+        .klavesnice .radek {
+            display: flex;
+            justify-content: center;
+            gap: 0.6rem;
+            margin-bottom: 0.8rem;
+        }
+        .pismeno {
+            width: 44px;
+            height: 44px;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        .akce {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+        .tlacitko-akce {
+            padding: 0.6rem 1.4rem;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        #vysledek {
+            margin-top: 1rem;
+            font-weight: bold;
+            min-height: 1.5rem;
+        }
+    </style>
 </head>
 <body>
     <nav class="navbar lg:navbar-expand bg-1">
@@ -17,7 +75,7 @@
     <dialog class="drawer drawer-end" id="menu">
       <div class="drawer-header">
         <h5 class="drawer-title">Menu</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="ZavÅ™Ã­t"></button>
+        <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Zavrít"></button>
       </div>
       <div class="drawer-body">
         <ul class="nav navbar-nav md:ms-auto">
@@ -31,8 +89,101 @@
   </div>
 </nav>
 
+    <div class="container">
+        <div class="karta">
+            <!-- 1. cast: velke logo automobilky -->
+            <div class="logo">
+                <img src="galerie/vw.svg" alt="Logo automobilky">
+            </div>
+            <!-- 2. cast: radek s textem -->
+            <div class="text-radek">Uhodni automobilku</div>
+            <!-- zadane pismeno -->
+            <div id="zadane"></div>
+            <!-- 3. cast: dva radky po 10 tlacitkach s pismeny (20 celkem) -->
+            <div class="klavesnice">
+                <div class="radek">
+                    <button class="pismeno">A</button>
+                    <button class="pismeno">B</button>
+                    <button class="pismeno">C</button>
+                    <button class="pismeno">D</button>
+                    <button class="pismeno">E</button>
+                    <button class="pismeno">F</button>
+                    <button class="pismeno">G</button>
+                    <button class="pismeno">H</button>
+                    <button class="pismeno">I</button>
+                    <button class="pismeno">J</button>
+                </div>
+                <div class="radek">
+                    <button class="pismeno">K</button>
+                    <button class="pismeno">L</button>
+                    <button class="pismeno">M</button>
+                    <button class="pismeno">N</button>
+                    <button class="pismeno">O</button>
+                    <button class="pismeno">P</button>
+                    <button class="pismeno">Q</button>
+                    <button class="pismeno">R</button>
+                    <button class="pismeno">S</button>
+                    <button class="pismeno">T</button>
+                </div>
+            </div>
+            <!-- akce -->
+            <div class="akce">
+                <button id="zkontrolovat" class="tlacitko-akce">Zkontrolovat</button>
+                <button id="dalsi" class="tlacitko-akce">Další</button>
+            </div>
+            <div id="vysledek"></div>
+        </div>
+    </div>
 
     <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL" crossorigin="anonymous"></script>
-    
+
+    <script>
+        const auta = [
+            { logo: 'galerie/vw.svg', spravne: 'VW' },
+            { logo: 'galerie/bmw.svg', spravne: 'BMW' },
+            { logo: 'galerie/audi.svg', spravne: 'AUDI' },
+            { logo: 'galerie/porsche.svg', spravne: 'PORSCHE' },
+            { logo: 'galerie/ford.svg', spravne: 'FORD' },
+        ];
+        let aktualni = 0;
+        let zadano = '';
+
+        const logoEl = document.querySelector('.logo img');
+        const zadaneEl = document.getElementById('zadane');
+        const vysledekEl = document.getElementById('vysledek');
+
+        function zobraz() {
+            const a = auta[aktualni];
+            logoEl.src = a.logo;
+            zadano = '';
+            zadaneEl.textContent = '';
+            vysledekEl.textContent = '';
+        }
+
+        document.querySelectorAll('.pismeno').forEach(b => {
+            b.addEventListener('click', () => {
+                zadano += b.textContent;
+                zadaneEl.textContent = zadano;
+            });
+        });
+
+        document.getElementById('zkontrolovat').addEventListener('click', () => {
+            const spravne = auta[aktualni].spravne;
+            if (zadano.toUpperCase() === spravne) {
+                vysledekEl.textContent = 'Správne!';
+                vysledekEl.style.color = 'green';
+            } else {
+                vysledekEl.textContent = 'Špatne, zkus to znovu.';
+                vysledekEl.style.color = 'red';
+            }
+        });
+
+        document.getElementById('dalsi').addEventListener('click', () => {
+            aktualni = (aktualni + 1) % auta.length;
+            zobraz();
+        });
+
+        zobraz();
+    </script>
 </body>
 </html>
