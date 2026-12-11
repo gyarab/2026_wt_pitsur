@@ -1,38 +1,234 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="cs">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LogoQuiz</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" >
+    <title>LogoQuiz - SuperMarkets</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f4f6f9;
+        }
+
+        .game-container {
+            max-width: 750px;
+            margin: 30px auto;
+            padding: 0 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .game-card {
+            width: 100%;
+            background: white;
+            border: 3px solid #222;
+            border-radius: 40px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .image-box {
+            width: 100%;
+            height: 220px;
+            border: 2px solid #222;
+            border-radius: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            padding: 15px;
+            background: #fff;
+        }
+
+        .image-box img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        #text-bar {
+           width: 100%;
+            padding: 12px 15px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-align: center;
+            border: 2px solid #222;
+            border-radius: 6px;
+            outline: none;
+            background: #fff;
+            color: #222;
+        }
+        #text-bar::placeholder {
+            color: #777;
+            letter-spacing: normal;
+            text-transform: none;
+        }
+
+        #text-bar:focus {
+            border-color: #3182ce;
+            box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.2);
+        }
+
+        .feedback {
+            height: 28px;
+            margin-top: 12px;
+            font-weight: bold;
+            font-size: 1.15rem;
+        }
+
+        .controls {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .game-btn {
+            flex: 1;
+            padding: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            background: white;
+            border-width: 3px;
+            border-style: solid;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-red { border-color: #e53e3e; color: #e53e3e; }
+        .btn-red:hover { background: #e53e3e; color: white; }
+
+        .btn-blue { border-color: #3182ce; color: #3182ce; }
+        .btn-blue:hover { background: #3182ce; color: white; }
+
+        .btn-green { border-color: #38a169; color: #38a169; }
+        .btn-green:hover { background: #38a169; color: white; }
+
+        @media (max-width: 576px) {
+            .game-card {
+                padding: 20px;
+                border-radius: 25px;
+            }
+        }
+    </style>
 </head>
 <body>
+
     <nav class="navbar lg:navbar-expand bg-1">
-  <div class="container">
-    <a class="navbar-brand" href="/hra/index.html">LogoQuiz</a>
-    <button class="btn-icon navbar-toggler" type="button"
-            data-bs-toggle="drawer" data-bs-target="#menu" aria-label="Menu">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <dialog class="drawer drawer-end" id="menu">
-      <div class="drawer-header">
-        <h5 class="drawer-title">Menu</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Zavřít"></button>
-      </div>
-      <div class="drawer-body">
-        <ul class="nav navbar-nav md:ms-auto">
-          <li class="nav-item"><a class="nav-link" href="/hra/Automobilky.html">Automobilky</a></li>
-          <li class="nav-item"><a class="nav-link" href="/hra/FastFood.html">FastFood</a></li>
-          <li class="nav-item"><a class="nav-link" href="/hra/SuperMarkts.html">SuperMarkets</a></li>
-          <li class="nav-item"><a class="nav-link" href="/hra/Fashion.html">Fashion</a></li>
-        </ul>
-      </div>
-    </dialog>
-  </div>
-</nav>
-    <h1>ahoj</h1>
+        <div class="container">
+            <a class="navbar-brand" href="/hra/index.html">LogoQuiz</a>
+            <button class="btn-icon navbar-toggler" type="button"
+                    data-bs-toggle="drawer" data-bs-target="#menu" aria-label="Menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <dialog class="drawer drawer-end" id="menu">
+                <div class="drawer-header">
+                    <h5 class="drawer-title">Menu</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Zavřít"></button>
+                </div>
+                <div class="drawer-body">
+                    <ul class="nav navbar-nav md:ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="/hra/Automobilky.html">Automobilky</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/hra/FastFood.html">FastFood</a></li>
+                        <li class="nav-item"><a class="nav-link active fw-bold" href="/hra/SuperMarkts.html">SuperMarkets</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/hra/Fashion.html">Fashion</a></li>
+                    </ul>
+                </div>
+            </dialog>
+        </div>
+    </nav>
+
+    <main class="game-container">
+        <div class="game-card">
+            <div class="image-box">
+                <img id="brand-image" src="" alt="Obrázek značky">
+            </div>
+
+            <input type="text" id="text-bar" placeholder="Napiš název značky..." autocomplete="off">
+        </div>
+
+        <div id="feedback" class="feedback"></div>
+
+        <div class="controls">
+            <button id="btn-back" class="game-btn btn-red">Zpátky</button>
+            <button id="btn-check" class="game-btn btn-blue">Zkontrolovat</button>
+            <button id="btn-next" class="game-btn btn-green">Dále</button>
+        </div>
+    </main>
 
     <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"></script>
-    
+    <script>
+        const supermarkets = [
+            { name: "LIDL", img: "galerie/lidl.jpg" },
+            { name: "KAUFLAND", img: "galerie/kaufland.jpg" },
+            { name: "TESCO", img: "galerie/tesco.jpg" },
+            { name: "ALBERT", img: "galerie/albert.jpg" }
+        ];
+
+        let currentIndex = 0;
+
+        const brandImg = document.getElementById("brand-image");
+        const textBar = document.getElementById("text-bar");
+        const feedback = document.getElementById("feedback");
+
+        // Načtení aktuálního obrázku
+        function loadQuestion() {
+            const currentItem = supermarkets[currentIndex];
+            brandImg.src = currentItem.img;
+            textBar.value = "";
+            feedback.textContent = "";
+            textBar.focus(); // Automaticky nastaví kurzor do pole pro psaní
+        }
+
+        // Funkce pro kontrolu odpovědi
+        function checkAnswer() {
+            const userAnswer = textBar.value.trim().toUpperCase();
+            const correctAnswer = supermarkets[currentIndex].name;
+
+            if (userAnswer === correctAnswer) {
+                feedback.textContent = "Správně! 🎉";
+                feedback.style.color = "#38a169";
+            } else {
+                feedback.textContent = "Špatně, zkus to znovu.";
+                feedback.style.color = "#e53e3e";
+            }
+        }
+
+        // Tlačítko Zpátky (smaže poslední písmeno a vrátí kurzor do pole)
+        document.getElementById("btn-back").addEventListener("click", () => {
+            textBar.value = textBar.value.slice(0, -1);
+            textBar.focus();
+        });
+
+        // Tlačítko Zkontrolovat
+        document.getElementById("btn-check").addEventListener("click", checkAnswer);
+
+        // Odeslání odpovědi stisknutím klávesy Enter
+        textBar.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+                checkAnswer();
+            }
+        });
+
+        // Tlačítko Dále
+        document.getElementById("btn-next").addEventListener("click", () => {
+            currentIndex++;
+            if (currentIndex >= supermarkets.length) {
+                currentIndex = 0;
+            }
+            loadQuestion();
+        });
+
+        // Spuštění prvního loga
+        loadQuestion();
+    </script>
 </body>
 </html>
