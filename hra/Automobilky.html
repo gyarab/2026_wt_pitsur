@@ -4,186 +4,231 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LogoQuiz - Automobilky</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
-        body { background: #fff; }
-        .karta {
-            border: 2px solid #999;
-            border-radius: 16px;
-            padding: 2rem;
-            max-width: 450px;
-            margin: 3rem auto;
-            text-align: center;
+        body {
+            background-color: #f4f6f9;
+        }
+
+        .game-container {
+            max-width: 750px;
+            margin: 30px auto;
+            padding: 0 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .game-card {
+            width: 100%;
+            background: white;
+            border: 3px solid #222;
+            border-radius: 40px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .image-box {
+            width: 100%;
+            height: 220px;
+            border: 2px solid #222;
+            border-radius: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            padding: 15px;
             background: #fff;
         }
-        .logo img {
-            max-width: 280px;
-            height: auto;
-            display: block;
-            margin: 0 auto 1.5rem;
+
+        .image-box img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
         }
-        .text-radek {
-            font-size: 1.6rem;
+
+        #text-bar {
+           width: 100%;
+            padding: 12px 15px;
+            font-size: 1.3rem;
             font-weight: bold;
-            margin-bottom: 2rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-align: center;
+            border: 2px solid #222;
+            border-radius: 6px;
+            outline: none;
+            background: #fff;
             color: #222;
         }
-        #zadane {
-            font-size: 1.4rem;
-            letter-spacing: 3px;
-            margin-bottom: 1.5rem;
-            min-height: 1.8rem;
+        #text-bar::placeholder {
+            color: #777;
+            letter-spacing: normal;
+            text-transform: none;
         }
-        .klavesnice .radek {
-            display: flex;
-            justify-content: center;
-            gap: 0.6rem;
-            margin-bottom: 0.8rem;
+
+        #text-bar:focus {
+            border-color: #3182ce;
+            box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.2);
         }
-        .pismeno {
-            width: 44px;
-            height: 44px;
-            font-size: 1.2rem;
-            cursor: pointer;
-        }
-        .akce {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            margin-top: 1.5rem;
-        }
-        .tlacitko-akce {
-            padding: 0.6rem 1.4rem;
-            font-size: 1rem;
-            cursor: pointer;
-        }
-        #vysledek {
-            margin-top: 1rem;
+
+        .feedback {
+            height: 28px;
+            margin-top: 12px;
             font-weight: bold;
-            min-height: 1.5rem;
+            font-size: 1.15rem;
+        }
+
+        .controls {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .game-btn {
+            flex: 1;
+            padding: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            background: white;
+            border-width: 3px;
+            border-style: solid;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-red { border-color: #e53e3e; color: #e53e3e; }
+        .btn-red:hover { background: #e53e3e; color: white; }
+
+        .btn-blue { border-color: #3182ce; color: #3182ce; }
+        .btn-blue:hover { background: #3182ce; color: white; }
+
+        .btn-green { border-color: #38a169; color: #38a169; }
+        .btn-green:hover { background: #38a169; color: white; }
+
+        @media (max-width: 576px) {
+            .game-card {
+                padding: 20px;
+                border-radius: 25px;
+            }
         }
     </style>
 </head>
 <body>
+
     <nav class="navbar lg:navbar-expand bg-1">
-  <div class="container">
-    <a class="navbar-brand" href="/hra/index.html">LogoQuiz</a>
-    <button class="btn-icon navbar-toggler" type="button"
-            data-bs-toggle="drawer" data-bs-target="#menu" aria-label="Menu">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <dialog class="drawer drawer-end" id="menu">
-      <div class="drawer-header">
-        <h5 class="drawer-title">Menu</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Zavr�t"></button>
-      </div>
-      <div class="drawer-body">
-        <ul class="nav navbar-nav md:ms-auto">
-          <li class="nav-item"><a class="nav-link" href="/hra/Automobilky.html">Automobilky</a></li>
-          <li class="nav-item"><a class="nav-link" href="/hra/FastFood.html">FastFood</a></li>
-          <li class="nav-item"><a class="nav-link" href="/hra/SuperMarkts.html">SuperMarkets</a></li>
-          <li class="nav-item"><a class="nav-link" href="/hra/Fashion.html">Fashion</a></li>
-        </ul>
-      </div>
-    </dialog>
-  </div>
-</nav>
-
-    <div class="container">
-        <div class="karta">
-            <!-- 1. cast: velke logo automobilky -->
-            <div class="logo">
-                <img src="galerie/vw.svg" alt="Logo automobilky">
-            </div>
-            <!-- 2. cast: radek s textem -->
-            <div class="text-radek">Uhodni automobilku</div>
-            <!-- zadane pismeno -->
-            <div id="zadane"></div>
-            <!-- 3. cast: dva radky po 10 tlacitkach s pismeny (20 celkem) -->
-            <div class="klavesnice">
-                <div class="radek">
-                    <button class="pismeno">A</button>
-                    <button class="pismeno">B</button>
-                    <button class="pismeno">C</button>
-                    <button class="pismeno">D</button>
-                    <button class="pismeno">E</button>
-                    <button class="pismeno">F</button>
-                    <button class="pismeno">G</button>
-                    <button class="pismeno">H</button>
-                    <button class="pismeno">I</button>
-                    <button class="pismeno">J</button>
+        <div class="container">
+            <a class="navbar-brand" href="/hra/index.html">LogoQuiz</a>
+            <button class="btn-icon navbar-toggler" type="button"
+                    data-bs-toggle="drawer" data-bs-target="#menu" aria-label="Menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <dialog class="drawer drawer-end" id="menu">
+                <div class="drawer-header">
+                    <h5 class="drawer-title">Menu</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Zavřít"></button>
                 </div>
-                <div class="radek">
-                    <button class="pismeno">K</button>
-                    <button class="pismeno">L</button>
-                    <button class="pismeno">M</button>
-                    <button class="pismeno">N</button>
-                    <button class="pismeno">O</button>
-                    <button class="pismeno">P</button>
-                    <button class="pismeno">Q</button>
-                    <button class="pismeno">R</button>
-                    <button class="pismeno">S</button>
-                    <button class="pismeno">T</button>
+                <div class="drawer-body">
+                    <ul class="nav navbar-nav md:ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="/hra/Automobilky.html">Automobilky</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/hra/FastFood.html">FastFood</a></li>
+                        <li class="nav-item"><a class="nav-link active fw-bold" href="/hra/SuperMarkts.html">SuperMarkets</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/hra/Fashion.html">Fashion</a></li>
+                    </ul>
                 </div>
-            </div>
-            <!-- akce -->
-            <div class="akce">
-                <button id="zkontrolovat" class="tlacitko-akce">Zkontrolovat</button>
-                <button id="dalsi" class="tlacitko-akce">Dal��</button>
-            </div>
-            <div id="vysledek"></div>
+            </dialog>
         </div>
-    </div>
+    </nav>
 
-    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL" crossorigin="anonymous"></script>
+    <main class="game-container">
+        <div class="game-card">
+            <div class="image-box">
+                <img id="brand-image" src="" alt="Obrázek značky">
+            </div>
 
+            <input type="text" id="text-bar" placeholder="Napiš název značky..." autocomplete="off">
+        </div>
+
+        <div id="feedback" class="feedback"></div>
+
+        <div class="controls">
+            <button id="btn-back" class="game-btn btn-red">Zpátky</button>
+            <button id="btn-check" class="game-btn btn-blue">Zkontrolovat</button>
+            <button id="btn-next" class="game-btn btn-green">Dále</button>
+        </div>
+    </main>
+
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        const auta = [
-            { logo: 'galerie/vw.svg', spravne: 'VW' },
-            { logo: 'galerie/bmw.svg', spravne: 'BMW' },
-            { logo: 'galerie/audi.svg', spravne: 'AUDI' },
-            { logo: 'galerie/porsche.svg', spravne: 'PORSCHE' },
-            { logo: 'galerie/ford.svg', spravne: 'FORD' },
+        const automobilky = [
+            { name: "BMW", img: "galerie/bmw.jpg" },
+            { name: "AUDI", img: "galerie/audi.jpg" },
+            { name: "VOLKSWAGEN", img: "galerie/vw.jpg" },
+            { name: "MERCEDES", img: "galerie/mercedes.jpg" }
         ];
-        let aktualni = 0;
-        let zadano = '';
 
-        const logoEl = document.querySelector('.logo img');
-        const zadaneEl = document.getElementById('zadane');
-        const vysledekEl = document.getElementById('vysledek');
+        let currentIndex = 0;
 
-        function zobraz() {
-            const a = auta[aktualni];
-            logoEl.src = a.logo;
-            zadano = '';
-            zadaneEl.textContent = '';
-            vysledekEl.textContent = '';
+        const brandImg = document.getElementById("brand-image");
+        const textBar = document.getElementById("text-bar");
+        const feedback = document.getElementById("feedback");
+
+        // Načtení aktuálního obrázku
+        function loadQuestion() {
+            const currentItem = automobilky[currentIndex];
+            brandImg.src = currentItem.img;
+            textBar.value = "";
+            feedback.textContent = "";
+            textBar.focus(); // Automaticky nastaví kurzor do pole pro psaní
         }
 
-        document.querySelectorAll('.pismeno').forEach(b => {
-            b.addEventListener('click', () => {
-                zadano += b.textContent;
-                zadaneEl.textContent = zadano;
-            });
+        // Funkce pro kontrolu odpovědi
+        function checkAnswer() {
+            const userAnswer = textBar.value.trim().toUpperCase();
+            const correctAnswer = automobilky[currentIndex].name;
+
+            if (userAnswer === correctAnswer) {
+                feedback.textContent = "Správně! 🎉";
+                feedback.style.color = "#38a169";
+            } else {
+                feedback.textContent = "Špatně, zkus to znovu.";
+                feedback.style.color = "#e53e3e";
+            }
+        }
+
+        // Tlačítko Zpátky (smaže poslední písmeno a vrátí kurzor do pole)
+        document.getElementById("btn-back").addEventListener("click", () => {
+            textBar.value = textBar.value.slice(0, -1);
+            textBar.focus();
         });
 
-        document.getElementById('zkontrolovat').addEventListener('click', () => {
-            const spravne = auta[aktualni].spravne;
-            if (zadano.toUpperCase() === spravne) {
-                vysledekEl.textContent = 'Spr�vne!';
-                vysledekEl.style.color = 'green';
-            } else {
-                vysledekEl.textContent = '�patne, zkus to znovu.';
-                vysledekEl.style.color = 'red';
+        // Tlačítko Zkontrolovat
+        document.getElementById("btn-check").addEventListener("click", checkAnswer);
+
+        // Odeslání odpovědi stisknutím klávesy Enter
+        textBar.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+                checkAnswer();
             }
         });
 
-        document.getElementById('dalsi').addEventListener('click', () => {
-            aktualni = (aktualni + 1) % auta.length;
-            zobraz();
+        // Tlačítko Dále
+        document.getElementById("btn-next").addEventListener("click", () => {
+            currentIndex++;
+            if (currentIndex >= automobilky.length) {
+                currentIndex = 0;
+            }
+            loadQuestion();
         });
 
-        zobraz();
+        // Spuštění prvního loga
+        loadQuestion();
     </script>
 </body>
 </html>
